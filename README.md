@@ -69,6 +69,12 @@ Build-system introspection is behind a `describe/build/` interface. CMake is the
 
 Missing optional binaries are reported by `repo({ action: "env" })` rather than failing mid-query.
 
+On Windows that probe reports `.cmd`/`.bat` shims (for example a `clice.cmd` wrapper) as missing, because the subprocess port spawns without a shell. Real executables are unaffected.
+
+## Roadmap
+
+Known limitations and planned changes live in [docs/ROADMAP.md](docs/ROADMAP.md).
+
 ## License
 
 MIT
