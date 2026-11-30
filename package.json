@@ -1,0 +1,42 @@
+{
+  "name": "pi-repo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Structured, .gitignore-aware repository inspection as one Pi tool: overview, modules, presets, tree, find, grep, outline, usage, read, changes, diff, size, data, docs, env.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Marco Maia",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "repository",
+    "codebase-inspection"
+  ],
+  "main": "./src/pi/index.ts",
+  "types": "./src/pi/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/pi/index.ts",
+      "import": "./src/pi/index.ts",
+      "default": "./src/pi/index.ts"
+    }
+  },
+  "pi": {
+    "extensions": [
+      "./src/pi/index.ts"
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-ai": "*",
+    "typebox": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^22"
+  }
+}
