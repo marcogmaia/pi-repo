@@ -1,6 +1,6 @@
 import { basename } from "node:path";
 
-import { baseNote, binaryVersion, fdSkipArgs, globToRegExp, isDirectoryPath, rebaseOutput, relPosix } from "../substrate/paths.ts";
+import { baseNote, binaryVersion, fdSkipArgs, globToRegExp, isDirectoryPath, positionalArgs, rebaseOutput, relPosix } from "../substrate/paths.ts";
 import { walk } from "../substrate/walk.ts";
 
 import type { RunBinary } from "../substrate/paths.ts";
@@ -10,11 +10,6 @@ import type { WalkOptions } from "../substrate/walk.ts";
 export function searchPathArgs(cwd: string, root: string): string[] {
 	const rel = relPosix(cwd, root);
 	return rel === "." ? [] : [rel];
-}
-
-/** Separate options from positional paths so a directory named "-foo" cannot become a flag. */
-export function positionalArgs(pathArgs: string[]): string[] {
-	return pathArgs.length === 0 ? [] : ["--", ...pathArgs];
 }
 
 export async function actionFind(

@@ -77,6 +77,18 @@ The source was migrated out of a single-file Pi extension, and the aim of that m
 
 A refactor should be output-neutral. If a change has to alter output, make it deliberately, update the tests that pin it and the action table in `README.md`, and say so in the change description. "Cleaner" formatting is still a behavior change.
 
+## Parity harness
+
+`scripts/parity.ts` proves the engine behaves identically to the single-file extension it was extracted from. It needs the pre-split source copied to `test/fixtures/legacy/baseline.ts` (gitignored — put the original `index.ts` there, byte-for-byte):
+
+```
+bun scripts/parity.ts --summary        # action x repo verdict table
+bun scripts/parity.ts --only usage     # one action or repo
+bun scripts/parity.ts --no-freeze-exec # raw subprocess streams
+```
+
+Subprocess output is frozen per `(command, args, cwd)` so both sides see identical `git`/`rg`/`fd` bytes. Without that, `usage`'s `at` column is order-dependent, because ripgrep runs unsorted and the first line matching the declaration heuristic wins. A case that cannot reproduce its own output is reported `UNSTABLE`, never `DIFF`.
+
 ## Before you send a change
 
 - `bun run typecheck` and `bun run test` both pass.

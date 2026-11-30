@@ -45,14 +45,29 @@ import { actionPresets } from "../describe/build/presets.ts";
 import { actionData } from "../describe/data.ts";
 import { actionOutline } from "../describe/source/outline.ts";
 import { actionUsage } from "../describe/source/usage.ts";
-import { computeBase, normalizePath, relPosix, truncate } from "../substrate/paths.ts";
+import { computeBase, normalizePath, relPosix, toStringList, truncate } from "../substrate/paths.ts";
 import { resolveRoots } from "../substrate/roots.ts";
-import { buildWalkOptions, repoParameters, toStringList, WALK_ACTIONS } from "./schema.ts";
+import { buildWalkOptions, repoParameters, WALK_ACTIONS } from "./schema.ts";
 import { createRunner } from "./runner.ts";
 
 import type { WalkOptions } from "../substrate/walk.ts";
 import type { RepoParams } from "./schema.ts";
 
+
+/** The schema constrains `relativeTo` at runtime; StringEnum erases it to `unknown` in the static type. */
+function relativeToMode(value: unknown): "path" | "cwd" {
+	return value === "cwd" ? "cwd" : "path";
+}
+
+/** Same for `kind`: narrow to the union `actionFind` accepts. */
+function entryKind(value: unknown): "file" | "dir" {
+	return value === "dir" ? "dir" : "file";
+}
+
+/** Same for `action`: narrow to a string for set membership without an `as` cast at the call site. */
+function actionName(value: unknown): string {
+	return typeof value === "string" ? value : "";
+}
 
 export default function repoExtension(pi: ExtensionAPI) {
 	pi.registerTool({
@@ -107,9 +122,9 @@ export default function repoExtension(pi: ExtensionAPI) {
 				}
 			}
 
-			const base = computeBase(cwd, multiRoot ? cwd : target, (params.relativeTo ?? "path") as "path" | "cwd");
+			const base = computeBase(cwd, multiRoot ? cwd : target, relativeToMode(params.relativeTo));
 			const walkRoot = multiRoot ? cwd : target;
-			const walkOptions: WalkOptions = WALK_ACTIONS.has(params.action as string)
+			const walkOptions: WalkOptions = WALK_ACTIONS.has(actionName(params.action))
 				? await buildWalkOptions(run, walkRoot, includeIgnored, exclude)
 				: { maxDepth: 8, includeDirs: true, includeIgnored, exclude };
 
@@ -136,7 +151,7 @@ export default function repoExtension(pi: ExtensionAPI) {
 						target,
 						base,
 						params.pattern ?? "*",
-						(params.kind ?? "file") as "file" | "dir",
+						entryKind(params.kind),
 						params.limit ?? 60,
 						walkOptions,
 					);

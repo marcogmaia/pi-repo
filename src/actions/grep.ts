@@ -2,8 +2,10 @@ import { Buffer } from "node:buffer";
 
 import { baseNote, binaryVersion, rebaseOutput, relPosix, rgSkipArgs } from "../substrate/paths.ts";
 import { rootLabel, rootsPathArgs } from "../substrate/roots.ts";
+import { rgText } from "../describe/text.ts";
 
 import type { RunBinary } from "../substrate/paths.ts";
+import type { RgText } from "../describe/text.ts";
 
 
 // ---------------------------------------------------------------------------
@@ -36,12 +38,6 @@ export function countResult(
 	const more = sorted.length > shown.length ? `\n... ${sorted.length - shown.length} more files.` : "";
 	const body = shown.map((row) => `${String(row.count).padStart(5)}  ${row.path}`).join("\n");
 	return `${sorted.length} file(s), ${total} match(es) for /${pattern}/ in ${label}:\n${body}${more}`;
-}
-
-export type RgText = { text: string } | { bytes: string };
-
-export function rgText(value: RgText): string {
-	return "text" in value ? value.text : Buffer.from(value.bytes, "base64").toString("utf8");
 }
 
 export function renderGrepLines(cwd: string, base: string, output: string, pattern: string, limit: number): string | undefined {

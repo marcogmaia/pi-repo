@@ -12,10 +12,6 @@ import type { WalkOptions } from "../substrate/walk.ts";
 // shared setup + tool definition
 // ---------------------------------------------------------------------------
 
-export function toStringList(value: string[] | undefined): string[] {
-	return (value ?? []).filter((entry) => typeof entry === "string" && entry.trim() !== "");
-}
-
 export async function buildWalkOptions(run: RunBinary, target: string, includeIgnored: boolean, exclude: string[]): Promise<WalkOptions> {
 	const options: WalkOptions = { maxDepth: 8, includeDirs: true, includeIgnored, exclude, ignoreIndex: undefined };
 	if (!includeIgnored) options.ignoreIndex = await buildIgnoreIndex(run, target);

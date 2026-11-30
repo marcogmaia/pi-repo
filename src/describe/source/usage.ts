@@ -1,9 +1,10 @@
-import { rgText } from "../../actions/grep.ts";
+import { rgText } from "../text.ts";
 import { baseNote, binaryVersion, rebaseOutput, rgSkipArgs } from "../../substrate/paths.ts";
-import { escapeRegex, padCell, rootLabel, rootsPathArgs } from "../../substrate/roots.ts";
+import { escapeRegex, padCell } from "../text.ts";
+import { rootLabel, rootsPathArgs } from "../../substrate/roots.ts";
 import { dedupe } from "../../substrate/walk.ts";
 
-import type { RgText } from "../../actions/grep.ts";
+import type { RgText } from "../text.ts";
 import type { RunBinary } from "../../substrate/paths.ts";
 
 

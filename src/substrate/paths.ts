@@ -158,3 +158,13 @@ export function globToRegExp(glob: string): RegExp {
 	}
 	return new RegExp(`^${out}$`, "i");
 }
+
+/** Separate options from positional paths so a directory named "-foo" cannot become a flag. */
+export function positionalArgs(pathArgs: string[]): string[] {
+	return pathArgs.length === 0 ? [] : ["--", ...pathArgs];
+}
+
+/** Normalize an optional string-array argument, dropping blanks. */
+export function toStringList(value: string[] | undefined): string[] {
+	return (value ?? []).filter((entry) => typeof entry === "string" && entry.trim() !== "");
+}

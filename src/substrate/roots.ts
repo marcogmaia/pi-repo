@@ -1,6 +1,4 @@
-import { positionalArgs } from "../actions/find.ts";
-import { toStringList } from "../pi/schema.ts";
-import { isInsidePath, normalizePath, pathKey, relPosix } from "./paths.ts";
+import { isInsidePath, normalizePath, pathKey, positionalArgs, relPosix, toStringList } from "./paths.ts";
 import { walk } from "./walk.ts";
 
 import type { WalkEntry, WalkOptions, WalkResult } from "./walk.ts";
@@ -58,13 +56,4 @@ export function walkRoots(roots: string[], options: WalkOptions): WalkResult {
 		}
 	}
 	return { entries, capped };
-}
-
-/** Fixed-width table cell: right-padded, or clipped with a tilde so long values cannot shift columns. */
-export function padCell(text: string, width: number): string {
-	return text.length > width ? `${text.slice(0, width - 1)}~` : text.padEnd(width);
-}
-
-export function escapeRegex(text: string): string {
-	return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
