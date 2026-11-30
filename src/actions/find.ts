@@ -1,10 +1,11 @@
-import { Type } from "typebox";
-import { basename, join } from "node:path";
+import { basename } from "node:path";
 
 import { baseNote, binaryVersion, fdSkipArgs, globToRegExp, isDirectoryPath, rebaseOutput, relPosix } from "../substrate/paths.ts";
 import { walk } from "../substrate/walk.ts";
+
 import type { RunBinary } from "../substrate/paths.ts";
 import type { WalkOptions } from "../substrate/walk.ts";
+
 
 export function searchPathArgs(cwd: string, root: string): string[] {
 	const rel = relPosix(cwd, root);

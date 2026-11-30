@@ -1,10 +1,10 @@
-import { Buffer } from "node:buffer";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
 
 import { MAX_UNTRACKED_SNIFF_BYTES } from "../constants.ts";
 import { isBinaryBuffer } from "../substrate/paths.ts";
+
 import type { RunBinary } from "../substrate/paths.ts";
+
 
 // ---------------------------------------------------------------------------
 // git state

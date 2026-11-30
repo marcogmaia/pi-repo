@@ -1,8 +1,8 @@
 import { Buffer } from "node:buffer";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
 
 import { formatBytes, isBinaryBuffer, normalizePath, relPosix } from "../substrate/paths.ts";
+
 
 // ---------------------------------------------------------------------------
 // read

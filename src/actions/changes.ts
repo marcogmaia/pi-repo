@@ -1,9 +1,11 @@
-import { dirname, join, resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 
 import { countLinesIfText, gitState, parseNumstat, parseStatusPorcelain } from "../describe/git.ts";
 import { isDirectoryPath, isInsidePath, relPosix } from "../substrate/paths.ts";
+
 import type { GitChange, GitNumstat } from "../describe/git.ts";
 import type { BinaryResult, RunBinary } from "../substrate/paths.ts";
+
 
 // ---------------------------------------------------------------------------
 // changes

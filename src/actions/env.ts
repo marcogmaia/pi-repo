@@ -2,7 +2,9 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 import { binaryVersion, relPosix } from "../substrate/paths.ts";
+
 import type { RunBinary } from "../substrate/paths.ts";
+
 
 // ---------------------------------------------------------------------------
 // env

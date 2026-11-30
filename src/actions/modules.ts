@@ -1,14 +1,15 @@
-import { Type } from "typebox";
-import { basename, dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, resolve } from "node:path";
 
 import { SKIP_DIRS } from "../constants.ts";
 import { parseCmake } from "../describe/build/cmake.ts";
 import { findManifests } from "../describe/manifests.ts";
 import { binaryVersion, relPosix, toPosix } from "../substrate/paths.ts";
 import { dedupe, extensionCounts, formatCounts, walk } from "../substrate/walk.ts";
+
 import type { CmakeParse } from "../describe/build/cmake.ts";
 import type { RunBinary } from "../substrate/paths.ts";
 import type { WalkOptions } from "../substrate/walk.ts";
+
 
 // ---------------------------------------------------------------------------
 // modules

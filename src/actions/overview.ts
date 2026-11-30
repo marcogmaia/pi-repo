@@ -1,13 +1,12 @@
-import { join } from "node:path";
-
 import { MAX_WALK_ENTRIES } from "../constants.ts";
 import { gitState } from "../describe/git.ts";
 import { findManifests } from "../describe/manifests.ts";
 import { relPosix } from "../substrate/paths.ts";
 import { extensionCounts, formatCounts, walk } from "../substrate/walk.ts";
-import type { IgnoreIndex } from "../substrate/ignore.ts";
+
 import type { RunBinary } from "../substrate/paths.ts";
 import type { WalkOptions } from "../substrate/walk.ts";
+
 
 // ---------------------------------------------------------------------------
 // overview

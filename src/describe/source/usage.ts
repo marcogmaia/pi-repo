@@ -1,12 +1,11 @@
-import type { Static } from "typebox";
-import { Type } from "typebox";
-import { join } from "node:path";
-
+import { rgText } from "../../actions/grep.ts";
 import { baseNote, binaryVersion, rebaseOutput, rgSkipArgs } from "../../substrate/paths.ts";
 import { escapeRegex, padCell, rootLabel, rootsPathArgs } from "../../substrate/roots.ts";
 import { dedupe } from "../../substrate/walk.ts";
+
 import type { RgText } from "../../actions/grep.ts";
 import type { RunBinary } from "../../substrate/paths.ts";
+
 
 // ---------------------------------------------------------------------------
 // usage: one sweep over a list of names

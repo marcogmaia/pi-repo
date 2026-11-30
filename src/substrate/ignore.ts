@@ -1,8 +1,10 @@
 import { statSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { resolve } from "node:path";
 
 import { pathKey, toPosix } from "./paths.ts";
+
 import type { RunBinary } from "./paths.ts";
+
 
 // ---------------------------------------------------------------------------
 // ignore handling

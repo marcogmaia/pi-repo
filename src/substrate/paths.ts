@@ -1,11 +1,10 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { Type } from "typebox";
 import { Buffer } from "node:buffer";
 import { statSync } from "node:fs";
-import { isAbsolute, join, relative, resolve } from "node:path";
+import { isAbsolute, relative, resolve } from "node:path";
 
 import { ALWAYS_SKIP_DIRS, BINARY_SNIFF_BYTES, MAX_OUTPUT_CHARS, MAX_PROCESS_BYTES, PROCESS_TIMEOUT_MS, SKIP_DIRS } from "../constants.ts";
-import { walk } from "./walk.ts";
+
 
 // ---------------------------------------------------------------------------
 // path + process helpers
@@ -85,7 +84,7 @@ export function rgSkipArgs(includeIgnored: boolean): string[] {
 }
 
 /** fd excludes match the bare name at any depth, so one entry per skip name is enough. */
-export function fdSkipArgs(includeIgnored: boolean): string[] {
+export function fdSkipArgs(includeIgnored: boolean | undefined): string[] {
 	const args: string[] = [];
 	for (const dir of ALWAYS_SKIP_DIRS) args.push("--exclude", dir);
 	if (includeIgnored) return args;

@@ -1,10 +1,12 @@
 import { readFileSync, statSync } from "node:fs";
-import { basename, dirname, extname, join } from "node:path";
+import { basename, dirname, extname } from "node:path";
 
 import { MAX_DOC_BYTES } from "../constants.ts";
 import { globToRegExp, relPosix } from "../substrate/paths.ts";
 import { walk } from "../substrate/walk.ts";
+
 import type { WalkOptions } from "../substrate/walk.ts";
+
 
 // ---------------------------------------------------------------------------
 // docs

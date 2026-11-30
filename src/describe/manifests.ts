@@ -1,9 +1,11 @@
 import { readFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename } from "node:path";
 
 import { relPosix } from "../substrate/paths.ts";
 import { walk } from "../substrate/walk.ts";
+
 import type { WalkOptions } from "../substrate/walk.ts";
+
 
 // ---------------------------------------------------------------------------
 // manifests

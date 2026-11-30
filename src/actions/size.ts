@@ -1,10 +1,11 @@
-import { Buffer } from "node:buffer";
 import { readFileSync, statSync } from "node:fs";
-import { extname, join } from "node:path";
+import { extname } from "node:path";
 
 import { formatBytes, isBinaryBuffer, relPosix } from "../substrate/paths.ts";
 import { walk } from "../substrate/walk.ts";
+
 import type { WalkOptions } from "../substrate/walk.ts";
+
 
 // ---------------------------------------------------------------------------
 // size

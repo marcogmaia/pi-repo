@@ -1,10 +1,10 @@
-import { join } from "node:path";
-
 import { positionalArgs } from "../actions/find.ts";
 import { toStringList } from "../pi/schema.ts";
 import { isInsidePath, normalizePath, pathKey, relPosix } from "./paths.ts";
 import { walk } from "./walk.ts";
+
 import type { WalkEntry, WalkOptions, WalkResult } from "./walk.ts";
+
 
 // ---------------------------------------------------------------------------
 // multi-root queries

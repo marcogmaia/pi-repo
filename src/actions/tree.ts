@@ -1,9 +1,11 @@
-import { basename, join } from "node:path";
+import { basename } from "node:path";
 
 import { MAX_WALK_ENTRIES } from "../constants.ts";
 import { relPosix } from "../substrate/paths.ts";
 import { walk } from "../substrate/walk.ts";
+
 import type { WalkOptions } from "../substrate/walk.ts";
+
 
 // ---------------------------------------------------------------------------
 // tree + find

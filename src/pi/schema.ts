@@ -1,13 +1,12 @@
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { StringEnum } from "@earendil-works/pi-ai";
 import type { Static } from "typebox";
 import { Type } from "typebox";
-import { relative } from "node:path";
 
 import { buildIgnoreIndex } from "../substrate/ignore.ts";
-import type { IgnoreIndex } from "../substrate/ignore.ts";
+
 import type { RunBinary } from "../substrate/paths.ts";
 import type { WalkOptions } from "../substrate/walk.ts";
+
 
 // ---------------------------------------------------------------------------
 // shared setup + tool definition

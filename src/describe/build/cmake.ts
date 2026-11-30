@@ -1,8 +1,8 @@
-import type { Static } from "typebox";
 import { readFileSync } from "node:fs";
-import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+import { dirname, isAbsolute, resolve } from "node:path";
 
 import { relPosix, toPosix } from "../../substrate/paths.ts";
+
 
 // ---------------------------------------------------------------------------
 // CMake parsing

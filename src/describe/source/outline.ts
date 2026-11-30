@@ -1,13 +1,12 @@
-import type { Static } from "typebox";
-import { Type } from "typebox";
 import { readFileSync, statSync } from "node:fs";
-import { basename, extname, join } from "node:path";
+import { basename, extname } from "node:path";
 
 import { MAX_DOC_BYTES, MAX_WALK_ENTRIES } from "../../constants.ts";
 import { baseNote, formatBytes, globToRegExp, isDirectoryPath, relPosix } from "../../substrate/paths.ts";
 import { rootLabel, walkRoots } from "../../substrate/roots.ts";
-import { walk } from "../../substrate/walk.ts";
+
 import type { WalkOptions } from "../../substrate/walk.ts";
+
 
 // ---------------------------------------------------------------------------
 // outline
@@ -283,7 +282,7 @@ export function joinContinuations(
 	return rows;
 }
 
-export function lineOpenScope(masked: string, matched: OutlineSymbol | undefined, scopes: OutlineScope[]): OutlineScope {
+export function lineOpenScope(masked: string, matched: { kind: string } | undefined, scopes: OutlineScope[]): OutlineScope {
 	if (matched) {
 		if (matched.kind === "type" || matched.kind === "enum") return "type";
 		if (matched.kind === "fn" || matched.kind === "ctor" || matched.kind === "method") return "fn";

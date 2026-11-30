@@ -27,7 +27,7 @@
  * other actions stay single-root so their output has one display base.
  */
 
-import { Type } from "typebox";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { existsSync } from "node:fs";
 
 import { actionChanges } from "../actions/changes.ts";
@@ -47,8 +47,11 @@ import { actionOutline } from "../describe/source/outline.ts";
 import { actionUsage } from "../describe/source/usage.ts";
 import { computeBase, createRunner, normalizePath, relPosix, truncate } from "../substrate/paths.ts";
 import { resolveRoots } from "../substrate/roots.ts";
-import { buildWalkOptions, toStringList, WALK_ACTIONS } from "./schema.ts";
+import { buildWalkOptions, repoParameters, toStringList, WALK_ACTIONS } from "./schema.ts";
+
 import type { WalkOptions } from "../substrate/walk.ts";
+import type { RepoParams } from "./schema.ts";
+
 
 export default function repoExtension(pi: ExtensionAPI) {
 	pi.registerTool({
@@ -103,9 +106,9 @@ export default function repoExtension(pi: ExtensionAPI) {
 				}
 			}
 
-			const base = computeBase(cwd, multiRoot ? cwd : target, params.relativeTo ?? "path");
+			const base = computeBase(cwd, multiRoot ? cwd : target, (params.relativeTo ?? "path") as "path" | "cwd");
 			const walkRoot = multiRoot ? cwd : target;
-			const walkOptions: WalkOptions = WALK_ACTIONS.has(params.action)
+			const walkOptions: WalkOptions = WALK_ACTIONS.has(params.action as string)
 				? await buildWalkOptions(run, walkRoot, includeIgnored, exclude)
 				: { maxDepth: 8, includeDirs: true, includeIgnored, exclude };
 
@@ -132,7 +135,7 @@ export default function repoExtension(pi: ExtensionAPI) {
 						target,
 						base,
 						params.pattern ?? "*",
-						params.kind ?? "file",
+						(params.kind ?? "file") as "file" | "dir",
 						params.limit ?? 60,
 						walkOptions,
 					);

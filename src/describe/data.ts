@@ -1,12 +1,13 @@
-import { Type } from "typebox";
 import { readFileSync, statSync } from "node:fs";
-import { basename, extname, join } from "node:path";
+import { basename, extname } from "node:path";
 
 import { MAX_DOC_BYTES, MAX_WALK_ENTRIES } from "../constants.ts";
 import { baseNote, formatBytes, globToRegExp, isDirectoryPath, relPosix } from "../substrate/paths.ts";
 import { padCell, rootLabel, walkRoots } from "../substrate/roots.ts";
-import { dedupe, walk } from "../substrate/walk.ts";
+import { dedupe } from "../substrate/walk.ts";
+
 import type { WalkEntry, WalkOptions } from "../substrate/walk.ts";
+
 
 // ---------------------------------------------------------------------------
 // data: JSON / INI / TOML key inventory

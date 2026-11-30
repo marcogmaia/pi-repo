@@ -1,10 +1,10 @@
-import { Type } from "typebox";
 import { Buffer } from "node:buffer";
-import { join } from "node:path";
 
 import { baseNote, binaryVersion, rebaseOutput, relPosix, rgSkipArgs } from "../substrate/paths.ts";
 import { rootLabel, rootsPathArgs } from "../substrate/roots.ts";
+
 import type { RunBinary } from "../substrate/paths.ts";
+
 
 // ---------------------------------------------------------------------------
 // grep

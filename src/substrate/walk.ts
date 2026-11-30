@@ -4,7 +4,9 @@ import { basename, join } from "node:path";
 
 import { ALWAYS_SKIP_DIRS, CODE_EXTENSIONS, MAX_WALK_ENTRIES, SKIP_DIRS } from "../constants.ts";
 import { globToRegExp, pathKey, relPosix } from "./paths.ts";
+
 import type { IgnoreIndex } from "./ignore.ts";
+
 
 // ---------------------------------------------------------------------------
 // walking
