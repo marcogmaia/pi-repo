@@ -90,4 +90,3 @@ export function findManifests(base: string, root: string, maxDepth: number, opti
 	}
 	return results.sort((a, b) => a.file.localeCompare(b.file));
 }
-

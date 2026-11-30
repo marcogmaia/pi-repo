@@ -68,4 +68,3 @@ export function padCell(text: string, width: number): string {
 export function escapeRegex(text: string): string {
 	return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-

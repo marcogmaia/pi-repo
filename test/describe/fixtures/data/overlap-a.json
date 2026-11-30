@@ -1,0 +1,5 @@
+{
+  "shared": 1,
+  "onlyA": true,
+  "nested": { "x": 1 }
+}

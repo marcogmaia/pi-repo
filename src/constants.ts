@@ -60,4 +60,3 @@ export const CODE_EXTENSIONS = new Set([
 	"proto",
 	"cmake",
 ]);
-

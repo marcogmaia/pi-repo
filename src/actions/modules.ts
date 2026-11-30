@@ -156,4 +156,3 @@ export async function actionModules(run: RunBinary, cwd: string, root: string, b
 	const footer = files.length > limit ? `\n... ${files.length - limit} more CMakeLists.txt (raise limit to see them).` : "";
 	return `${header}\n\n${blocks.join("\n\n")}${footer}`;
 }
-

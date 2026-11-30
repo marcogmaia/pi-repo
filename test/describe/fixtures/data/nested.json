@@ -1,0 +1,12 @@
+{
+  "name": "demo",
+  "server": {
+    "host": "localhost",
+    "ports": [80, 443],
+    "services": [
+      { "id": 1, "enabled": true }
+    ]
+  },
+  "empty": {},
+  "missing": null
+}

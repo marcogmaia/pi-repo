@@ -41,4 +41,3 @@ export async function buildIgnoreIndex(run: RunBinary, root: string): Promise<Ig
 	}
 	return { files, dirs };
 }
-

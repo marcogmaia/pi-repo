@@ -7,3 +7,7 @@ coverage/
 
 # junction targets used for local typechecking
 .types/
+
+# parity evidence: byte-identical copy of the pre-split single-file extension
+# (copied here only so its bare imports resolve against this repo's node_modules)
+test/fixtures/legacy/

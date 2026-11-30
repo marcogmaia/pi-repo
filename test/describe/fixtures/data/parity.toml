@@ -1,0 +1,10 @@
+title = "parity"
+count = 3
+flagged = true
+tags = ["a", "b"]
+
+[owner]
+name = "marco"
+
+[[items]]
+id = 1

@@ -265,4 +265,3 @@ export function describeTargetKind(command: string, rest: string[]): { kind: str
 	const base = command === "add_executable" ? "executable" : "library";
 	return { kind: typeToken ? `${base}:${typeToken}` : base };
 }
-

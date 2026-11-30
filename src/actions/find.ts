@@ -67,4 +67,3 @@ export async function actionFind(
 	const more = matches.length > limit ? `\n... ${matches.length - limit} more matches.` : "";
 	return `${matches.length} ${label} match(es) for "${glob}"${baseNote(cwd, base)}:\n${matches.slice(0, limit).join("\n")}${more}`;
 }
-

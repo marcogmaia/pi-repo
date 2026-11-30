@@ -78,4 +78,3 @@ export function actionDocs(
 	if (files.length > limit) lines.push("", `... ${files.length - limit} more file(s) (raise limit).`);
 	return lines.join("\n");
 }
-

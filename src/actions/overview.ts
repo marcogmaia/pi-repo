@@ -47,4 +47,3 @@ export async function actionOverview(run: RunBinary, cwd: string, root: string, 
 	}
 	return lines.join("\n");
 }
-

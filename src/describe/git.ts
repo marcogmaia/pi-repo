@@ -85,4 +85,3 @@ export function countLinesIfText(abs: string): number | undefined {	try {
 		return undefined;
 	}
 }
-

@@ -106,4 +106,3 @@ export function actionRead(cwd: string, paths: string[], options: ReadOptions): 
 	}
 	return blocks.join("\n\n");
 }
-

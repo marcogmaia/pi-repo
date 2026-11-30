@@ -472,4 +472,3 @@ export function actionOutline(
 	if (capped) lines.push(`note: walk stopped at ${MAX_WALK_ENTRIES} entries.`);
 	return lines.join("\n");
 }
-

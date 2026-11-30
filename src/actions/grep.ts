@@ -132,4 +132,3 @@ export async function actionGrep(
 	return renderGrepLines(cwd, base, result.text, pattern, options.limit)
 		?? `No matches for /${pattern}/ in ${label}.`;
 }
-

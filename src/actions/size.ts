@@ -105,4 +105,3 @@ export function actionSize(
 	}
 	return lines.join("\n");
 }
-

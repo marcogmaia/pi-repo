@@ -156,4 +156,3 @@ export async function actionUsage(
 	lines.push("", "~ = first match, not a verified definition; use clice_query definition for C/C++.");
 	return lines.join("\n");
 }
-

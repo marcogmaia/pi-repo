@@ -53,4 +53,3 @@ export function actionPresets(cwd: string, root: string, base: string): string {
 	}
 	return lines.join("\n");
 }
-

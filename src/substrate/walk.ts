@@ -112,4 +112,3 @@ export function formatCounts(counts: Map<string, number>, max = 8): string {
 export function dedupe(items: string[]): string[] {
 	return [...new Set(items)];
 }
-

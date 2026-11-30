@@ -105,4 +105,3 @@ export async function actionChanges(run: RunBinary, cwd: string, root: string, b
 	if (dropped > 0) lines.push("", `(${dropped} change(s) outside ${relPosix(cwd, root)} omitted)`);
 	return lines.join("\n").trimEnd();
 }
-

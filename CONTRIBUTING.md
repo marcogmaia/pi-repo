@@ -5,16 +5,16 @@
 Requirements: Node with npm, Bun for the test runner, and the optional binaries the tool shells out to (`rg` for `grep` and `usage`, `fd` for faster `find` and CMake discovery, `git` for `changes` and `diff`). Missing optional binaries are a runtime report, not a build failure.
 
 ```
-npm install          # devDependencies: typescript, @types/node
-npm run typecheck    # tsc --noEmit over src/
-bun test             # the suite; npm test runs the same command
+bun install          # devDependencies: typescript, @types/node, plus the host packages for typechecking
+bun run typecheck    # tsc --noEmit over src/
+bun run test         # the suite; `npm run typecheck` and `npm test` behave the same
 ```
 
 The host packages are peers, not dependencies (see `package.json` and the rationale in `docs/ARCHITECTURE.md`). After installing, confirm that `node_modules/@earendil-works/*` still resolves to the host's own copies; a registry copy inside the extension tree is the failure mode the peer setup exists to prevent. For the typecheck they have to resolve to those copies; in this checkout `node_modules/@earendil-works/*` are junctions into the local Pi install, and `.gitignore` reserves a `.types/` entry for such junction targets (the directory itself is not checked in). Do not "fix" a missing type by installing a second copy into this repo.
 
 There is no build step. `main`, `types` and `pi.extensions` in `package.json` all point at `src/pi/index.ts`, so the TypeScript you edit is the code Pi runs. To exercise a change, load the extension into Pi and start with `repo({ action: "env" })`: it reports which tools and project markers this machine actually has before you debug a missing result.
 
-`tsconfig.json` includes only `src`. `npm run typecheck` therefore does not check files under `test/`; Bun strips types when it runs them, so a type error in a test will not fail the typecheck.
+`tsconfig.json` includes only `src`. `bun run typecheck` therefore does not check files under `test/`; Bun strips types when it runs them, so a type error in a test will not fail the typecheck.
 
 ## Module rules
 
@@ -79,8 +79,9 @@ A refactor should be output-neutral. If a change has to alter output, make it de
 
 ## Before you send a change
 
-- `npm run typecheck` and `bun test` both pass.
-- No `@earendil-works/*` import below `src/pi/` other than the `ExtensionAPI` type in the runner adapter.
+- `bun run typecheck` and `bun run test` both pass.
+- No `@earendil-works/*` import below `src/pi/`.
+- No upward import: `substrate/` imports neither `actions/`, `describe/` nor `pi/`; `describe/` imports neither `actions/` nor `pi/`. Move the shared helper down instead.
 - Every relative import ends in `.ts`; every type-only import uses `import type`.
 - New output prints posix paths relative to one `base`, honours `includeIgnored` / `exclude`, and respects `limit`.
 - New caps are constants in `src/constants.ts`, not literals in an action.

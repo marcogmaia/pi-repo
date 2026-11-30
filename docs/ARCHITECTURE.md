@@ -1,12 +1,12 @@
 # Architecture
 
-`repo` is one Pi tool with 15 actions. The source is four tiers, each allowed to know strictly less than the tier above it:
+`repo` is one Pi tool covering repository inspection. Its source is four tiers, each allowed to know strictly less than the tier above it:
 
 ```
 src/pi/          host adapter: typebox schema, tool registration, argument normalization
 src/actions/     one renderer per action: facts -> one bounded string
 src/describe/    domain -> typed facts: git, manifests, build systems, source, data
-src/substrate/   path algebra, subprocess runner, .gitignore index, tree walk, multi-root
+src/substrate/   path algebra, process port, .gitignore index, tree walk, multi-root
 src/constants.ts caps and skip lists: a leaf, imports nothing
 ```
 
@@ -20,7 +20,7 @@ Each tier is defined by one question:
 
 | Tier | Question it answers | What it may not know |
 |---|---|---|
-| `substrate/` | How do I resolve, print and walk paths, and run a binary safely? | Actions, languages, build systems, Pi (only `createRunner` sees the host) |
+| `substrate/` | How do I resolve, print and walk paths, and run a binary safely? | Actions, languages, build systems, Pi (the host is adapted in `src/pi/runner.ts`) |
 | `describe/` | What is true about this git tree, manifest, build file, source file or data file? | Which action asked, how the answer is laid out |
 | `actions/` | What should one call print? | Pi, `pi.exec`, the tool schema |
 | `pi/` | What does Pi register, and how are arguments normalized? | Nothing about how facts are computed |
@@ -40,10 +40,10 @@ The substrate knows about bytes, paths and processes. It has no notion of an act
 - `rgSkipArgs`, `fdSkipArgs` translate the same skip list into each tool's dialect: ripgrep globs are anchored at the search root, so every skip name needs `!dir/**` **and** `!**/dir/**`; fd's `--exclude` matches a bare name at any depth, so one entry per name is enough.
 - `truncate` enforces `MAX_OUTPUT_CHARS`, cutting on a line boundary when one exists near the limit and appending the omitted line/char count plus a hint to narrow the query.
 - `formatBytes`, `isBinaryBuffer`, `globToRegExp` are shared formatting and matching helpers. `isBinaryBuffer` scans only the first `BINARY_SNIFF_BYTES` for a NUL byte.
-- `RunBinary` is the process port: a plain function type `(command, args, cwd, allowNoMatches?) => Promise<BinaryResult>`. `createRunner(pi, signal)` is the adapter that turns Pi's `exec` into that port, applying `PROCESS_TIMEOUT_MS`, `MAX_PROCESS_BYTES`, abort-signal checks, and the `allowNoMatches` rule (rg/fd exit 1 with empty stderr means "no matches", not failure). Killed and buffer-truncated runs come back as `{ ok: false }` with a message, never as a partial render.
+- `RunBinary` is the process port: a plain function type `(command, args, cwd, allowNoMatches?) => Promise<BinaryResult>`. `createRunner(pi, signal)` is the adapter that turns Pi's `exec` into that port, applying `PROCESS_TIMEOUT_MS`, `MAX_PROCESS_BYTES`, abort-signal checks, and the `allowNoMatches` rule (rg/fd exit 1 with empty stderr means "no matches", not failure). Killed and buffer-truncated runs come back as `{ ok: false }` with a message, never as a partial render. The adapter itself lives in `src/pi/runner.ts`, not here: `paths.ts` declares only the port, which is why it imports no host types.
 - `binaryVersion` runs `<tool> --version` once per process and memoizes it in `versionCache`; `undefined` means "not on PATH", which is how optional tools degrade instead of failing.
 
-`createRunner` is the one function below `src/pi/` that touches the host object. Everything else depends on the `RunBinary` function type, so actions and describers can be exercised with a stub.
+Nothing below `src/pi/` touches the host object. `createRunner` lives in `src/pi/runner.ts` and is the only adapter between Pi's `exec` and the `RunBinary` port; everything else depends on that function type, so actions and describers can be exercised with a stub.
 
 ### `src/substrate/ignore.ts`
 
@@ -122,7 +122,7 @@ The rendered text is the interface. Headings, aligned columns and `raise limit` 
 
 `src/pi/schema.ts`
 
-- `repoParameters` is one flat `Type.Object`: the 15 action names in a `StringEnum`, then every parameter with a description. The descriptions are load-bearing: they are the only documentation the model sees for defaults and per-action meaning.
+- `repoParameters` is one flat `Type.Object`: every action name in a `StringEnum`, then every parameter with a description. The descriptions are load-bearing: they are the only documentation the model sees for defaults and per-action meaning.
 - `RepoParams` is `Static<typeof repoParameters>`, so adding a parameter updates the implementation's type automatically.
 - `WALK_ACTIONS` lists the actions that get an `IgnoreIndex`; `buildWalkOptions` builds it only when `includeIgnored` is false; `toStringList` normalizes optional string arrays.
 
@@ -130,7 +130,7 @@ The schema is flat rather than a union of per-action objects so the tool stays o
 
 ## The one-way rule
 
-> `actions` -> `describe` -> `substrate`. `pi` may import anything below it. Nothing below `pi` imports the host, with one deliberate adapter: `createRunner`.
+> `actions` -> `describe` -> `substrate`. `pi` may import anything below it. Nothing below `pi` imports the host; the single adapter (`createRunner`) lives in `src/pi/runner.ts`.
 
 What the rule protects:
 
@@ -140,7 +140,7 @@ What the rule protects:
 
 The rule is enforced by review, not by the compiler: a dependency cycle typechecks perfectly. Practical checks:
 
-- `@earendil-works/*` should appear only in `src/pi/`, plus the `ExtensionAPI` type in the runner adapter (`src/substrate/paths.ts`). The adapter is what buys a plain-function port for everything else; a second host import below `src/pi/` is a regression.
+- `@earendil-works/*` should appear only in `src/pi/`. The runner adapter (`src/pi/runner.ts`) is what buys a plain-function port for everything else; a host import below `src/pi/` is a regression.
 - `src/substrate/` must not import `src/actions/`, `src/describe/` or `src/pi/`. If two tiers need the same helper, move it down, not sideways.
 - `src/describe/` must not import `src/actions/` or `src/pi/`.
 

@@ -1,6 +1,6 @@
 # pi-repo
 
-One Pi tool that answers repository questions the model would otherwise burn 3–10 shell calls on.
+One Pi tool for the repository questions a model would otherwise burn a handful of shell calls on.
 
 ```
 repo({ action: "overview", path: "." })
@@ -40,17 +40,23 @@ pi install git:github.com/marcogmaia/pi-repo
 
 Private repository: Pi clones it with your existing git credentials.
 
+Remove the redundant copy first. If you already run the single-file version from `~/.pi/agent/extensions/repo/`, both it and this package register the tool name `repo`, and Pi will load the extension twice. Delete the user-scope directory once the package is installed and `/reload` shows a single `repo` tool.
+
 ## Layout
 
 ```
 src/
-  substrate/   path algebra, subprocess runner, .gitignore index, tree walk, multi-root
+  substrate/   path algebra, subprocess runner, git-backed ignore index, tree walk, multi-root
   describe/    domain -> typed facts: git, manifests, build systems, source, data, docs, size
-  actions/     the 15 actions; each composes describers into one render
-  pi/          schema + registration. The only place that knows Pi exists.
+  actions/     one module per action; each composes describers into one render
+  pi/          schema, runner adapter, registration -- the only code that knows Pi exists
 ```
 
-The dependency arrows all point one way: `actions` → `describe` → `substrate`. Nothing under `src/substrate/` or `src/describe/` imports `@earendil-works/*`; only `src/pi/` does. That keeps the inspection engine testable with plain functions and reusable outside Pi.
+The dependency arrows all point one way: `actions` → `describe` → `substrate`. Nothing under `src/substrate/` or `src/describe/` imports `@earendil-works/*`; only `src/pi/` does, and `src/pi/runner.ts` is the single bridge that adapts Pi's `exec` to the engine's `RunBinary` contract. That keeps the inspection engine testable with plain functions and reusable outside Pi.
+
+Four actions (`presets`, `data`, `outline`, `usage`) live beside the describer they wrap rather than in `actions/`, because each is essentially one render over one describer.
+
+Ignore handling does not parse `.gitignore`. `src/substrate/ignore.ts` asks git for the files it considers present (`git ls-files --cached --others --exclude-standard`) and derives directory reachability from that, so the walk inherits git's exact semantics — nested ignore files, negation, global excludes — without reimplementing them. Outside a git repository it degrades to the built-in skip list alone.
 
 Build-system introspection is behind a `describe/build/` interface. CMake is the first implementation, not the only possible one.
 

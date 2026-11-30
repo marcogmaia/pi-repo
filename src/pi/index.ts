@@ -45,9 +45,10 @@ import { actionPresets } from "../describe/build/presets.ts";
 import { actionData } from "../describe/data.ts";
 import { actionOutline } from "../describe/source/outline.ts";
 import { actionUsage } from "../describe/source/usage.ts";
-import { computeBase, createRunner, normalizePath, relPosix, truncate } from "../substrate/paths.ts";
+import { computeBase, normalizePath, relPosix, truncate } from "../substrate/paths.ts";
 import { resolveRoots } from "../substrate/roots.ts";
 import { buildWalkOptions, repoParameters, toStringList, WALK_ACTIONS } from "./schema.ts";
+import { createRunner } from "./runner.ts";
 
 import type { WalkOptions } from "../substrate/walk.ts";
 import type { RepoParams } from "./schema.ts";

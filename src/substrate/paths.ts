@@ -1,9 +1,8 @@
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Buffer } from "node:buffer";
 import { statSync } from "node:fs";
 import { isAbsolute, relative, resolve } from "node:path";
 
-import { ALWAYS_SKIP_DIRS, BINARY_SNIFF_BYTES, MAX_OUTPUT_CHARS, MAX_PROCESS_BYTES, PROCESS_TIMEOUT_MS, SKIP_DIRS } from "../constants.ts";
+import { ALWAYS_SKIP_DIRS, BINARY_SNIFF_BYTES, MAX_OUTPUT_CHARS, SKIP_DIRS } from "../constants.ts";
 
 
 // ---------------------------------------------------------------------------
@@ -125,24 +124,6 @@ export function isBinaryBuffer(buffer: Buffer): boolean {
 export type BinaryResult = { ok: boolean; text: string };
 export type RunBinary = (command: string, args: string[], cwd: string, allowNoMatches?: boolean) => Promise<BinaryResult>;
 
-export function createRunner(pi: ExtensionAPI, signal?: AbortSignal): RunBinary {
-	return async (command, args, cwd, allowNoMatches = false) => {
-		signal?.throwIfAborted();
-		const result = await pi.exec(command, args, {
-			cwd, signal, timeout: PROCESS_TIMEOUT_MS, maxBuffer: MAX_PROCESS_BYTES,
-		});
-		signal?.throwIfAborted();
-		if (result.truncated) return { ok: false, text: "output exceeded the subprocess limit; narrow the scope" };
-		if (result.killed) return { ok: false, text: `timed out after ${PROCESS_TIMEOUT_MS / 1000}s` };
-		const stderr = result.stderr.trim();
-		// Only search calls opt in; Pi can also report spawn failures as code 1, with diagnostics.
-		if (result.code === 0 || (allowNoMatches && result.code === 1 && !stderr)) {
-			return { ok: true, text: result.stdout };
-		}
-		return { ok: false, text: stderr || `exited with code ${result.code}` };
-	};
-}
-
 export const versionCache = new Map<string, string>();
 
 export async function binaryVersion(run: RunBinary, name: string): Promise<string | undefined> {
@@ -177,4 +158,3 @@ export function globToRegExp(glob: string): RegExp {
 	}
 	return new RegExp(`^${out}$`, "i");
 }
-

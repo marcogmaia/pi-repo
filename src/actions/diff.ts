@@ -76,4 +76,3 @@ export async function actionDiff(run: RunBinary, cwd: string, paths: string[], o
 	if (!result.ok) throw new Error(`Git diff failed: ${result.text}`);
 	return result.text ? `${heading}\n\n${result.text}` : noDiff;
 }
-

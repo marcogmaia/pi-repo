@@ -35,4 +35,3 @@ export async function actionEnv(run: RunBinary, cwd: string, root: string): Prom
 	if (notes.length > 0) lines.push("", ...notes.map((note) => `note: ${note}`));
 	return lines.join("\n");
 }
-
