@@ -1,4 +1,5 @@
 export const MAX_OUTPUT_CHARS = 24_000;
+export const DEFAULT_DIFF_STAT_LIMIT = 60;
 export const MAX_PROCESS_BYTES = 32 * 1024 * 1024;
 export const PROCESS_TIMEOUT_MS = 15_000;
 export const MAX_WALK_ENTRIES = 60_000;

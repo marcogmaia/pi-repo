@@ -2,6 +2,7 @@ import { StringEnum } from "@earendil-works/pi-ai";
 import type { Static } from "typebox";
 import { Type } from "typebox";
 
+import { DEFAULT_DIFF_STAT_LIMIT } from "../constants.ts";
 import { buildIgnoreIndex } from "../substrate/ignore.ts";
 
 import type { RunBinary } from "../substrate/paths.ts";
@@ -32,6 +33,8 @@ export const repoParameters = Type.Object({
 	from: Type.Optional(Type.String({ description: "diff: old endpoint (Git revision, :index, or :worktree). Supply with to. Omit both for unstaged changes." })),
 	to: Type.Optional(Type.String({ description: "diff: new endpoint (Git revision, :index, or :worktree). Supply with from. Use HEAD to :worktree for all tracked changes." })),
 	staged: Type.Optional(Type.Boolean({ description: "diff: legacy shortcut; true means HEAD to :index, false means :index to :worktree. Do not combine with from/to." })),
+	stat: Type.Optional(Type.Boolean({ description: "diff: list changed paths and Git statuses instead of a patch. Omit path and paths to scan the whole worktree's comparison. Paths are printed relative to the session cwd." })),
+	mergeBase: Type.Optional(Type.Boolean({ description: "diff: compare the merge base of from and to against to, e.g. from main to HEAD for branch-only changes. Requires two Git revisions, not :index or :worktree." })),
 	pattern: Type.Optional(
 		Type.String({
 			description:
@@ -70,7 +73,7 @@ export const repoParameters = Type.Object({
 	limit: Type.Optional(
 		Type.Number({
 			description:
-				"Max lines/entries returned; per file for read. Defaults: tree/modules/docs/outline 200, find/grep/usage 60, read 80, changes 60 per group, size 15, data 80.",
+				`Max lines/entries returned; per file for read. Defaults: tree/modules/docs/outline 200, find/grep/usage 60, read 80, changes 60 per group, diff stat ${DEFAULT_DIFF_STAT_LIMIT}, size 15, data 80.`,
 		}),
 	),
 	context: Type.Optional(Type.Number({ description: "grep: context lines around matches (default 0)." })),

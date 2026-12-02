@@ -74,7 +74,7 @@ Multi-root queries need algebra, not just a loop:
 
 A describer answers one domain question and returns data, not layout. The shared rule: parse once, return records, let the action decide what to print.
 
-- **`src/describe/git.ts`** - `gitState` returns the one-line summary `overview` prints (branch, uncommitted count, head subject, ahead/behind). `parseStatusPorcelain` and `parseNumstat` return typed records from `-z` output, including rename/copy source records; `countLinesIfText` sniffs binaries and oversize files before counting lines.
+- **`src/describe/git.ts`** - `gitState` returns the one-line summary `overview` prints (branch, uncommitted count, head subject, ahead/behind). `parseStatusPorcelain`, `parseNameStatus` and `parseNumstat` return typed records from `-z` output, including rename/copy source records; `countLinesIfText` sniffs binaries and oversize files before counting lines.
 - **`src/describe/manifests.ts`** - `describeManifest` maps a filename to `{ file, kind, details }` (npm, python, rust, go, cmake, cmake-presets, vcpkg, dotnet, make, docker, docker-compose, CI, conan); `findManifests` walks depth-limited and collects them; `readJson` is the tolerant JSON reader the other describers reuse.
 - **`src/describe/build/cmake.ts`** - CMake parsing: comment stripping (including bracket comments), balanced-parenthesis argument reading, argument splitting, variable expansion, and `parseCmake` producing `CmakeParse` = `{ targets: { kind, name, links, includes }[], subdirs, linkOnly }`. That record is the normal form the module renderer consumes.
 - **`src/describe/build/presets.ts`** - `CMakePresets.json` / `CMakeUserPresets.json` reading (inherits chains, binaryDir, cache variable names) plus the `presets` action renderer.
@@ -101,7 +101,7 @@ Eleven action modules live in `src/actions/`:
 | `grep.ts` | ripgrep `--json`, `--count-matches` and `--files-with-matches` modes, `rebaseOutput` per record |
 | `read.ts` | file reads with line ranges or `around` windows, merged ranges, binary guard |
 | `changes.ts` | porcelain status + numstat joined per file, per-group limits |
-| `diff.ts` | endpoint resolution (`:index`, `:worktree`, revisions), `-R` when endpoints are reversed, `--literal-pathspecs` |
+| `diff.ts` | endpoint resolution (`:index`, `:worktree`, revisions), merge-base comparison, `-R` when endpoints are reversed, `--literal-pathspecs`, bounded `--name-status` list or scoped patch |
 | `size.ts` | largest files, bytes per extension, optional line counts |
 | `docs.ts` | markdown title / `##` section index, grouped by directory |
 | `env.ts` | tool versions and project markers |

@@ -63,6 +63,20 @@ export function parseStatusPorcelain(text: string): GitChange[] {
 	return changes;
 }
 
+/** Parse `git diff --name-status -z`; renames/copies print source, then destination. */
+export function parseNameStatus(text: string): GitChange[] {
+	const records = text.split("\u0000");
+	const changes: GitChange[] = [];
+	for (let index = 0; index < records.length;) {
+		const code = records[index++];
+		if (!code) break;
+		const original = code.startsWith("R") || code.startsWith("C") ? records[index++] : undefined;
+		const path = records[index++];
+		if (path) changes.push({ code, path, original });
+	}
+	return changes;
+}
+
 export function parseNumstat(text: string): Map<string, GitNumstat> {
 	const stats = new Map<string, GitNumstat>();
 	const records = text.split("\u0000");

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add a path-optional changed-file list to `repo diff` with `stat: true`, and support merge-base comparisons between revisions.
+
 ## [0.1.0] - 2026-11-30
 
 Initial release, extracted from the single-file `repo` extension.

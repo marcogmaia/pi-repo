@@ -24,13 +24,21 @@ Every action returns one bounded, `.gitignore`-aware, repo-relative render. Path
 | `usage` | One sweep over many names: counts, files, best location |
 | `read` | Files with line ranges, or windows around a pattern |
 | `changes` | Staged / unstaged / untracked with per-file line deltas |
-| `diff` | Git patch between revisions, index, or worktree, scoped to explicit paths |
+| `diff` | Changed files with Git statuses, or a patch scoped to explicit paths, between revisions, index, or worktree |
 | `size` | Largest files, bytes per extension, optional per-file line counts |
 | `data` | JSON / INI / TOML key inventory and cross-file key parity |
 | `docs` | Markdown title and section index for a docs tree |
 | `env` | Tool availability (rg, fd, git, node, uv, …) and project markers |
 
 `paths: [...]` gives `grep`, `usage`, `outline` and `data` several explicit roots in one call. The other actions stay single-root so their output has one unambiguous display base.
+
+### Find what changed on a branch
+
+```js
+repo({ action: "diff", stat: true, from: "main", to: "HEAD", mergeBase: true })
+```
+
+This lists changes on the current branch since it diverged from `main`. Omit `mergeBase` to compare the two tips directly. `stat: true` reports paths (relative to the session cwd), statuses, and renames, up to `limit` (default 60). Omit `path` and `paths` for the whole repository, or supply either to narrow the list. For a patch, rerun the comparison without `stat` and pass the paths you want.
 
 ## Install
 

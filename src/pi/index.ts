@@ -13,7 +13,7 @@
  *   usage     one sweep over many names: counts, files, best location (requires ripgrep)
  *   read      files with line ranges, or windows around a pattern
  *   changes   git staged/unstaged/untracked with per-file line deltas
- *   diff      Git patch between revisions, index, or worktree for explicit paths
+ *   diff      Git changed-file list or scoped patch between revisions, index, or worktree
  *   size      largest files and bytes per extension, optionally with line counts
  *   data      JSON/INI/TOML key inventory and cross-file key parity
  *   docs      markdown title/section index for a docs tree
@@ -74,7 +74,7 @@ export default function repoExtension(pi: ExtensionAPI) {
 		name: "repo",
 		label: "Repo",
 		description:
-			"Inspect repositories without launching a shell (grep requires ripgrep): detected stack and manifests, layout and file counts, CMake targets with links in both directions, CMake presets, directory trees, glob search, regex search with per-file counts, declaration outlines, batch symbol sweeps, multi-file reads with line ranges or match windows, Git working-tree changes and scoped patches, disk usage, JSON/INI/TOML key parity, and a markdown title index.",
+			"Inspect repositories without launching a shell (grep requires ripgrep): detected stack and manifests, layout and file counts, CMake targets with links in both directions, CMake presets, directory trees, glob search, regex search with per-file counts, declaration outlines, batch symbol sweeps, multi-file reads with line ranges or match windows, Git working-tree changes, revision comparison file lists, and scoped patches, disk usage, JSON/INI/TOML key parity, and a markdown title index.",
 		promptSnippet:
 			"Inspect repo: overview/stack, CMake modules & presets, tree, find, grep, outline, usage, read, changes, diff, size, data, docs, env",
 		promptGuidelines: [
@@ -88,7 +88,7 @@ export default function repoExtension(pi: ExtensionAPI) {
 			"Use repo with action=grep count: true for per-file match counts, and filesWithMatches: true to list only the files that contain a match.",
 			"Pass includeIgnored: true (and exclude: [...]) to reach build output or other gitignored paths instead of dropping to fd -u.",
 			"Use repo with action=read to read several files, a line range, or windows around a pattern in one call.",
-			"Use repo action=changes for the change summary and action=diff with explicit paths for patches. Omit from/to for unstaged; use HEAD to :index for staged, HEAD to :worktree for all tracked changes, or two Git revisions for committed changes.",
+			"Use repo action=changes for local status. For what changed on a branch, use repo action=diff with stat: true, from: the base branch, to: HEAD, and mergeBase: true; no paths needed. For patches, use action=diff with explicit paths. Omit from/to for unstaged; use HEAD to :index for staged or HEAD to :worktree for all tracked changes.",
 			"Use repo with action=size for disk usage, action=size lines: true for per-file line counts, action=docs for a markdown index, and action=env to check tool availability.",
 		],
 		parameters: repoParameters,
@@ -208,7 +208,7 @@ export default function repoExtension(pi: ExtensionAPI) {
 					break;
 				case "diff":
 					if (params.path !== undefined && params.paths !== undefined) throw new Error("repo diff accepts path or paths, not both.");
-					text = await actionDiff(run, cwd, params.paths ?? (params.path ? [params.path] : []), params);
+					text = await actionDiff(run, cwd, params.paths ?? (params.path === undefined ? [] : [params.path]), params);
 					break;
 				case "size":
 					text = actionSize(cwd, target, base, params.limit ?? 15, walkOptions, params.lines ?? false);
