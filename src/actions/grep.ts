@@ -1,5 +1,3 @@
-import { Buffer } from "node:buffer";
-
 import { baseNote, binaryVersion, rebaseOutput, relPosix, rgSkipArgs } from "../substrate/paths.ts";
 import { rootLabel, rootsPathArgs } from "../substrate/roots.ts";
 import { rgText } from "../describe/text.ts";
@@ -40,28 +38,93 @@ export function countResult(
 	return `${sorted.length} file(s), ${total} match(es) for /${pattern}/ in ${label}:\n${body}${more}`;
 }
 
+interface GrepLine {
+	number: number;
+	text: RgText;
+	match: boolean;
+}
+
+/** Rank context by distance to a match in the same file, then by source order. */
+function nearestContext(files: Iterable<GrepLine[]>, limit: number): Set<GrepLine> {
+	const byDistance = new Map<number, GrepLine[]>();
+	for (const file of files) {
+		const matches = file.filter((line) => line.match).map((line) => line.number);
+		let next = 0;
+		for (const line of file) {
+			if (line.match) {
+				next++;
+				continue;
+			}
+			const distance = Math.min(line.number - (matches[next - 1] ?? -Infinity), (matches[next] ?? Infinity) - line.number);
+			const bucket = byDistance.get(distance);
+			if (bucket) bucket.push(line);
+			else byDistance.set(distance, [line]);
+		}
+	}
+	const selected = new Set<GrepLine>();
+	for (const distance of [...byDistance.keys()].sort((a, b) => a - b)) {
+		for (const line of byDistance.get(distance)!) {
+			selected.add(line);
+			if (selected.size === limit) return selected;
+		}
+	}
+	return selected;
+}
+
+function lineCount(count: number, kind: "match" | "context"): string {
+	return `${count} ${kind} line${count === 1 ? "" : "s"}`;
+}
+
 export function renderGrepLines(cwd: string, base: string, output: string, pattern: string, limit: number): string | undefined {
+	const budget = Math.max(0, Math.floor(limit));
 	let matches = 0;
-	let total = 0;
-	const lines: string[] = [];
+	let context = 0;
+	const files = new Map<string, GrepLine[]>();
+	// rg emits source-ordered records and already merges overlapping context windows.
 	for (const record of output.split("\n")) {
 		if (!record) continue;
 		const { type, data } = JSON.parse(record) as {
 			type: string; data: { path: RgText; lines: RgText; line_number: number };
 		};
 		if (type !== "match" && type !== "context") continue;
-		if (type === "match") matches++;
-		total++;
-		if (lines.length >= limit) continue;
-		const separator = type === "match" ? ":" : "-";
-		const path = rebaseOutput(base, cwd, rgText(data.path));
-		const text = rgText(data.lines).replace(/\r?\n$/, "");
-		lines.push(`${path}${separator}${data.line_number}${separator}${text}`);
+		const match = type === "match";
+		if (match) {
+			matches++;
+			if (matches > budget) continue;
+		} else {
+			context++;
+			if (matches >= budget) continue;
+		}
+		const path = rgText(data.path);
+		const line = { number: data.line_number, text: data.lines, match };
+		const file = files.get(path);
+		if (file) file.push(line);
+		else files.set(path, [line]);
 	}
 	if (matches === 0) return undefined;
-	const context = total > matches ? ` + ${total - matches} context line(s)` : "";
-	const more = total > lines.length ? `\n... ${total - lines.length} more lines (raise limit).` : "";
-	return `${matches} match line(s)${context} for /${pattern}/${baseNote(cwd, base)}:\n${lines.join("\n")}${more}`;
+
+	const shownMatches = Math.min(matches, budget);
+	const shownContext = Math.min(context, budget - shownMatches);
+	const selected = shownContext > 0 && shownContext < context ? nearestContext(files.values(), shownContext) : undefined;
+	const blocks: string[] = [];
+	for (const [path, file] of files) {
+		const lines: string[] = [];
+		for (const line of file) {
+			if (!line.match && (shownContext === 0 || (selected && !selected.has(line)))) continue;
+			const text = rgText(line.text).replace(/\r?\n$/, "");
+			lines.push(`${line.match ? "> " : "  "}${line.number}  ${text}`);
+		}
+		if (lines.length) blocks.push(`${rebaseOutput(base, cwd, path)}\n${lines.join("\n")}`);
+	}
+
+	const summary = lineCount(matches, "match") + (context > 0 ? ` + ${lineCount(context, "context")}` : "");
+	const header = `${summary} for /${pattern}/${baseNote(cwd, base)}:`;
+	const omitted: string[] = [];
+	if (matches > shownMatches) omitted.push(lineCount(matches - shownMatches, "match"));
+	if (context > shownContext) omitted.push(lineCount(context - shownContext, "context"));
+	const body = blocks.length > 0 ? `\n${blocks.join("\n\n")}` : "";
+	const footer = omitted.length > 0 ? `\n... ${omitted.join(" and ")} omitted (raise limit).` : "";
+	return `${header}${body}${footer}`;
 }
 
 /** `path:count` from --count-matches; a bare number is the single-file fallback. */

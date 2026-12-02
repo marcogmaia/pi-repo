@@ -19,7 +19,7 @@ Every action returns one bounded, `.gitignore`-aware, repo-relative render. Path
 | `presets` | Configure / build / test presets, their inherits chain and binaries |
 | `tree` | Directory tree with a depth limit |
 | `find` | Glob file or directory search (`fd`, with an fs fallback) |
-| `grep` | Regex search with `path:line` output, per-file counts, or file lists |
+| `grep` | Regex matches grouped by file with line numbers, per-file counts, or file lists |
 | `outline` | Declarations and their line numbers for one file, or a symbol inventory for a tree |
 | `usage` | One sweep over many names: counts, files, best location |
 | `read` | Files with line ranges, or windows around a pattern |
@@ -31,6 +31,10 @@ Every action returns one bounded, `.gitignore`-aware, repo-relative render. Path
 | `env` | Tool availability (rg, fd, git, node, uv, …) and project markers |
 
 `paths: [...]` gives `grep`, `usage`, `outline` and `data` several explicit roots in one call. The other actions stay single-root so their output has one unambiguous display base.
+
+### Search without repeating file paths
+
+`grep` prints each file path once and marks matching lines with `>`. By default it shows only matches. When you request `context`, matches get the line budget first; any remaining slots show the nearest surrounding lines. The footer reports omitted matches and context separately.
 
 ### Find what changed on a branch
 

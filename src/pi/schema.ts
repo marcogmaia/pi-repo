@@ -76,7 +76,7 @@ export const repoParameters = Type.Object({
 				`Max lines/entries returned; per file for read. Defaults: tree/modules/docs/outline 200, find/grep/usage 60, read 80, changes 60 per group, diff stat ${DEFAULT_DIFF_STAT_LIMIT}, size 15, data 80.`,
 		}),
 	),
-	context: Type.Optional(Type.Number({ description: "grep: context lines around matches (default 0)." })),
+	context: Type.Optional(Type.Number({ description: "grep: context lines around matches (default 0); matches take priority at the line limit." })),
 	ignoreCase: Type.Optional(
 		Type.Boolean({ description: "grep/usage: case-insensitive match. read: case-insensitive around pattern." }),
 	),

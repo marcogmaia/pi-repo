@@ -8,7 +8,7 @@
  *   presets   configure/build/test presets from CMakePresets.json
  *   tree      directory tree with depth limit
  *   find      glob file or directory search (fd, fs fallback)
- *   grep      regex search with path:line output (requires ripgrep)
+ *   grep      regex search with matches grouped by file (requires ripgrep)
  *   outline   declaration/section outline of a file, or a symbol inventory of a tree
  *   usage     one sweep over many names: counts, files, best location (requires ripgrep)
  *   read      files with line ranges, or windows around a pattern

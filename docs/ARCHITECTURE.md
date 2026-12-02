@@ -98,7 +98,7 @@ Eleven action modules live in `src/actions/`:
 | `modules.ts` | CMakeLists discovery (fd, walk fallback) + `parseCmake` + reverse-link map + per-target `->` / `<-` / `inc:` lines, manifest fallback for non-CMake repos |
 | `tree.ts` | depth-limited walk, indented render, `... N more` |
 | `find.ts` | fd with `--`-guarded positional paths, walk fallback, glob matched against path and basename |
-| `grep.ts` | ripgrep `--json`, `--count-matches` and `--files-with-matches` modes, `rebaseOutput` per record |
+| `grep.ts` | ripgrep `--json` grouped by rebased file; `--count-matches` and `--files-with-matches` for summaries |
 | `read.ts` | file reads with line ranges or `around` windows, merged ranges, binary guard |
 | `changes.ts` | porcelain status + numstat joined per file, per-group limits |
 | `diff.ts` | endpoint resolution (`:index`, `:worktree`, revisions), merge-base comparison, `-R` when endpoints are reversed, `--literal-pathspecs`, bounded `--name-status` list or scoped patch |
@@ -111,6 +111,8 @@ The other four action entry points sit next to the describer that computes their
 Two failure styles, on purpose: conditions the model can act on are returned as text (`"repo grep requires ripgrep (rg) on PATH."`, `"usage takes at most 60 names (got 74); split the list."`), while caller misuse throws (`repo diff accepts path or paths, not both.`).
 
 The rendered text is the interface. Headings, aligned columns and `raise limit` hints are what the model reads and what tests pin; a reformat is a behavior change, not a cleanup.
+
+In grep's line mode, `limit` counts source lines, not file headings or separators. Matches marked `>` take priority; remaining slots go to context nearest a match in the same file, with ties broken in source order. Selected lines are printed in source order, and the footer counts omitted matches and context separately.
 
 ## pi/
 
